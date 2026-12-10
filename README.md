@@ -14,7 +14,7 @@ Membandingkan performa empiris ($T(n)$ dan $C(n)$) serta kompleksitas teoritis d
 | :--- | :--- |
 | Meisya Zaskia Mentariyosda | `108102500043` |
 | Abdul Aziz | `108102500012` |
-| Muhammad Hafizh Basita Sutanto | — |
+| Muhammad Hafizh Basita Sutanto | `108102500022` |
 
 **Dosen Pengampu:** Faisal Zaidan Pradana, S.Aktr., M.Si.
 
@@ -62,6 +62,14 @@ TUBES/
     ├── stress_test_iterative.csv
     └── dashboard.html
 ```
+
+---
+
+## Persyaratan Sistem (Requirements)
+
+* **Python 3.10+** (mendukung *type hints* modern `int | None`, `list[int]`).
+* **Tanpa library eksternal** — seluruh modul hanya memakai Python Standard Library (lihat `requirements.txt`).
+* **Browser modern** (Chrome, Edge, Firefox) untuk menampilkan `dashboard.html` dan fitur *Export PNG*.
 
 ---
 

@@ -1,0 +1,2 @@
+# Proyek ini hanya menggunakan Python Standard Library (tidak ada dependency eksternal).
+# Minimum versi Python: 3.10+
