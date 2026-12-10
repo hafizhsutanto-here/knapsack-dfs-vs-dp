@@ -4,10 +4,40 @@ Desain ringkas, kontras bersih, dan bebas dekorasi berlebih (terinspirasi dari u
 """
 
 from __future__ import annotations
+import functools
+import http.server
 import json
+import threading
 import webbrowser
 from pathlib import Path
 from typing import Any
+
+
+_SERVER_PORT: int | None = None
+_SERVER_DIR: Path | None = None
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        pass
+
+
+def _ensure_http_server(directory: Path) -> int:
+    """Menjalankan server HTTP lokal sementara agar Windows membuka URL di browser (bukan VS Code)."""
+    global _SERVER_PORT, _SERVER_DIR
+    resolved = directory.resolve()
+    if _SERVER_PORT is not None and _SERVER_DIR == resolved:
+        return _SERVER_PORT
+
+    handler = functools.partial(_QuietHandler, directory=str(resolved))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    _SERVER_PORT = port
+    _SERVER_DIR = resolved
+    return port
 
 
 def generate_dashboard(
@@ -33,7 +63,8 @@ def generate_dashboard(
     out_file.write_text(html_content, encoding="utf-8")
 
     if open_browser:
-        webbrowser.open(out_file.resolve().as_uri())
+        port = _ensure_http_server(out_file.parent)
+        webbrowser.open(f"http://127.0.0.1:{port}/{out_file.name}")
 
     return out_file
 

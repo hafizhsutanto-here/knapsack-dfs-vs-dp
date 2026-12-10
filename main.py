@@ -36,7 +36,7 @@ RESET = "\033[0m"
 def _print_banner() -> None:
     print(f"{CYAN}{BOLD}")
     print("╔══════════════════════════════════════════════════════════════════════╗")
-    print("║            BENCHMARK 0/1 KNAPSACK — TUGAS BESAR AKA                 ║")
+    print("║            BENCHMARK 0/1 KNAPSACK — TUGAS BESAR AKA                  ║")
     print("║      Rekursif (DFS Backtracking) vs Iteratif (DP Tabulation)         ║")
     print("╚══════════════════════════════════════════════════════════════════════╝")
     print(f"{RESET}")
@@ -165,6 +165,17 @@ def menu_benchmark_suite(state: dict[str, Any]) -> None:
             return
     else:
         sizes = list(DEFAULT_BENCHMARK_SIZES)
+
+    if scenario_mode != "best_case" and any(x > 26 for x in sizes):
+        max_n = max(sizes)
+        print(
+            f"{YELLOW}Peringatan: n={max_n} pada mode {scenario_mode} akan menjalankan "
+            f"Rekursif DFS dengan kompleksitas O(2^n) (~2^{max_n} operasi) sehingga sangat lama/hang.{RESET}"
+        )
+        print(f"{DIM}Gunakan Menu [4] (Stress Test Iteratif DP) untuk menguji n besar seperti 50..1000.{RESET}")
+        confirm = input("Tetap lanjutkan? (y/n) [default n]: ").strip().lower()
+        if confirm != "y":
+            return
 
     print(f"\n{CYAN}Menjalankan benchmark ({scenario_mode})...{RESET}")
     rows = run_benchmark_suite(sizes=sizes, scenario_mode=scenario_mode)
