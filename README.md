@@ -25,13 +25,14 @@ Studi kasus: **Multiverse Decision Problem (0/1 Knapsack)** — membandingkan pe
 Proyek ini memodelkan **Multiverse Decision Problem** — terinspirasi dari *Avengers: Infinity War* (Doctor Strange menelusuri 14.000.605 kemungkinan masa depan untuk mencari satu jalur kemenangan) dan *Avengers: Endgame* (membagi persediaan *Pym Particle* yang terbatas ke berbagai misi *Time Heist* dengan kapasitas maksimal $W = 10n$).
 
 ### Alasan Pemilihan Studi Kasus
-Masalah **0/1 Knapsack** secara matematis bersifat abstrak (memilih himpunan bagian optimal di bawah batas kapasitas). Analogi *Multiverse Decision Problem* dipilih agar dua aspek inti algoritma langsung terbayang secara intuitif:
-1. **Ledakan Kombinatorial ($2^n$):** Seperti Doctor Strange yang harus mengevaluasi jutaan cabang kemungkinan (*timeline*), pendekatan **Rekursif DFS** menelusuri pohon keputusan biner (*ambil* atau *lewati*) satu per satu.
-2. **Alokasi Sumber Daya Terbatas ($W$):** Persediaan *Pym Particle* yang tidak boleh terlampaui menggambarkan batasan kapasitas pada **Iteratif DP**, yang memecah masalah menjadi sub-masalah kecil tanpa menghitung ulang cabang yang sama.
+Masalah **0/1 Knapsack** secara matematis bersifat abstrak (memilih himpunan bagian optimal di bawah batas kapasitas). Analogi *Multiverse Decision Problem* dipilih agar dua pendekatan algoritmanya langsung terbayang secara intuitif (tercermin dari penamaan fungsi `strange_dfs_backtracking` dan `friday_iterative_dp` di `algoritma.py`):
+1. **Doctor Strange — Rekursif DFS ($2^n$):** Seperti Doctor Strange yang menelusuri jutaan cabang kemungkinan (*timeline*) satu per satu, **DFS Backtracking** menelusuri pohon keputusan biner (*ambil* atau *lewati*) secara rekursif.
+2. **F.R.I.D.A.Y. — Iteratif DP ($n \cdot W$):** Seperti AI **F.R.I.D.A.Y.** milik Tony Stark yang menganalisis pola secara sistematis dan terstruktur tanpa menebak-nebak ulang, **DP Tabulation** mengisi tabel sub-masalah secara *bottom-up* dengan batas kapasitas *Pym Particle* ($W = 10n$).
 
 **Cuplikan Video Referensi (YouTube):**
-* [Doctor Strange — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/results?search_query=Doctor+Strange+Sees+14000605+possible+futures+Avengers+Infinity+War)
-* [Time Heist & Pym Particles (*Avengers: Endgame*)](https://www.youtube.com/results?search_query=Avengers+Endgame+Time+Heist+Pym+Particles+one+round+trip+each)
+* [Doctor Strange (DFS) — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/results?search_query=Doctor+Strange+Sees+14000605+possible+futures+Avengers+Infinity+War)
+* [F.R.I.D.A.Y. (DP) — "Analyze His Fight Pattern" (*Captain America: Civil War*)](https://www.youtube.com/results?search_query=FRIDAY+analyze+his+fight+pattern+Civil+War)
+* [Time Heist & Pym Particles (Kapasitas $W$) — (*Avengers: Endgame*)](https://www.youtube.com/results?search_query=Avengers+Endgame+Time+Heist+Pym+Particles+one+round+trip+each)
 
 | Istilah Studi Kasus (Multiverse) | Variabel 0/1 Knapsack | Keterangan |
 | :--- | :--- | :--- |
