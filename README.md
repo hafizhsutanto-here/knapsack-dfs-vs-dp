@@ -1,7 +1,7 @@
 # Benchmark 0/1 Knapsack — Rekursif DFS vs Iteratif DP
 
-Tugas Besar Mata Kuliah **Analisis Kompleksitas Algoritma (AKA)** — Telkom University.  
-Membandingkan performa empiris ($T(n)$ dan $C(n)$) serta kompleksitas teoritis dua pendekatan penyelesaian masalah **0/1 Knapsack** pada dataset yang identik:
+Tugas Besar Mata Kuliah **Analisis Kompleksitas Algoritma (AKA)** — Program Studi **Sains Data**, Semester 3, **Universitas Telkom Surabaya** (2026).  
+Studi kasus: **Multiverse Decision Problem (0/1 Knapsack)** — membandingkan performa empiris ($T(n)$ dan $C(n)$) serta kompleksitas teoritis dua pendekatan penyelesaian masalah **0/1 Knapsack** pada dataset yang identik:
 
 1. **Rekursif:** Depth-First Search (DFS) Backtracking dengan *pruning*
 2. **Iteratif:** Dynamic Programming (Bottom-Up Tabulation)
@@ -10,13 +10,40 @@ Membandingkan performa empiris ($T(n)$ dan $C(n)$) serta kompleksitas teoritis d
 
 ## Anggota Kelompok 6
 
-| Nama | NIM |
-| :--- | :--- |
-| Meisya Zaskia Mentariyosda | `108102500043` |
-| Abdul Aziz | `108102500012` |
-| Muhammad Hafizh Basita Sutanto | `108102500022` |
+| No | Nama | NIM |
+| :---: | :--- | :--- |
+| 1 | Muhammad Hafizh Basita Sutanto | `108102500022` |
+| 2 | Abdul Aziz | `108102500012` |
+| 3 | Meisya Zaskia Mentariyosda | `108102500043` |
 
 **Dosen Pengampu:** Faisal Zaidan Pradana, S.Aktr., M.Si.
+
+---
+
+## Studi Kasus & Pemetaan 0/1 Knapsack
+
+Proyek ini memodelkan **Multiverse Decision Problem** — terinspirasi dari *Avengers: Infinity War* (Doctor Strange menelusuri 14.000.605 kemungkinan masa depan untuk mencari satu jalur kemenangan) dan *Avengers: Endgame* (membagi persediaan *Pym Particle* yang terbatas ke berbagai misi *Time Heist* dengan kapasitas maksimal $W = 10n$).
+
+### Alasan Pemilihan Studi Kasus
+Masalah **0/1 Knapsack** secara matematis bersifat abstrak (memilih himpunan bagian optimal di bawah batas kapasitas). Analogi *Multiverse Decision Problem* dipilih agar dua aspek inti algoritma langsung terbayang secara intuitif:
+1. **Ledakan Kombinatorial ($2^n$):** Seperti Doctor Strange yang harus mengevaluasi jutaan cabang kemungkinan (*timeline*), pendekatan **Rekursif DFS** menelusuri pohon keputusan biner (*ambil* atau *lewati*) satu per satu.
+2. **Alokasi Sumber Daya Terbatas ($W$):** Persediaan *Pym Particle* yang tidak boleh terlampaui menggambarkan batasan kapasitas pada **Iteratif DP**, yang memecah masalah menjadi sub-masalah kecil tanpa menghitung ulang cabang yang sama.
+
+**Cuplikan Video Referensi (YouTube):**
+* [Doctor Strange — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/results?search_query=Doctor+Strange+Sees+14000605+possible+futures+Avengers+Infinity+War)
+* [Time Heist & Pym Particles (*Avengers: Endgame*)](https://www.youtube.com/results?search_query=Avengers+Endgame+Time+Heist+Pym+Particles+one+round+trip+each)
+
+| Istilah Studi Kasus (Multiverse) | Variabel 0/1 Knapsack | Keterangan |
+| :--- | :--- | :--- |
+| Misi / cabang *timeline* | Item ($i = 1, 2, \dots, n$) | Pilihan biner: diambil ($x_i = 1$) atau dilewati ($x_i = 0$) |
+| *Pym Particle* yang dipakai | Biaya / Bobot ($c_i$) | Mengurangi sisa kapasitas yang tersedia |
+| Kontribusi bagi kemenangan | Nilai / Profit ($v_i$) | Ingin dimaksimalkan |
+| Total *Pym Particle* tersedia | Kapasitas ($W = 10n$) | Batas maksimum total biaya yang diperbolehkan |
+
+**Skenario Pengujian:**
+* **Balanced (Kasus Rata-rata):** Biaya dan nilai dibangkitkan acak; sebagian cabang DFS dipangkas oleh *pruning*.
+* **Best-Case:** Semua biaya $c_i > W$; DFS langsung memangkas cabang (*pruning*) sehingga hanya mengunjungi $2n + 1$ simpul ($\Omega(n)$), sedangkan DP tetap $\Theta(n \cdot W)$.
+* **Worst-Case:** Total seluruh biaya $\le W$; tidak ada cabang yang bisa dipangkas sehingga DFS mengeksplorasi pohon penuh $2^{n+1} - 1$ simpul ($O(2^n)$).
 
 ---
 
@@ -106,6 +133,12 @@ python -m unittest test_algoritma.py -v
 | 20 | 200 | 367.3075 ms | 0.5806 ms | 2,062,651 | 4,000 | 632.63x |
 | 22 | 220 | 1384.5888 ms | 0.6148 ms | 8,367,341 | 4,840 | 2252.10x |
 | 24 | 240 | 6822.2139 ms | 1.3428 ms | 33,481,493 | 5,760 | 5080.59x |
+
+### Temuan Utama (Sesuai Laporan)
+* **Kebenaran Hasil:** Nilai optimal dan daftar item terpilih antara DFS dan DP selalu identik (`5/5` unit test pada `test_algoritma.py` lulus).
+* **Titik Temu (*Crossover Point*):** DP lebih lambat pada $n = 5$ (`0.46x`) karena overhead alokasi tabel $n \times W$, lalu mulai unggul antara $n = 5$ hingga $n = 10$ (`2.51x`), dan mencapai `5,080.59x` lebih cepat pada $n = 24$.
+* **Ketelitian Pengukuran:** Pada $n$ kecil, waktu $T(n)$ dalam milidetik rentan terpengaruh kondisi sistem, sehingga jumlah langkah dasar $C(n)$ lebih konsisten sebagai tolok ukur perbandingan.
+* **Trade-off Memori:** DP jauh lebih cepat pada $n$ besar namun memakai memori $O(n \cdot W)$ (*pseudo-polynomial*), sedangkan DFS hanya membutuhkan memori $O(n)$ untuk *call stack*.
 
 ---
 
