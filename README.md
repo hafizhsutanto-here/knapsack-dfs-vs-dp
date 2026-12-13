@@ -27,11 +27,11 @@ Proyek ini memodelkan **Multiverse Decision Problem** — terinspirasi dari *Ave
 ### Alasan Pemilihan Studi Kasus
 Masalah **0/1 Knapsack** secara matematis bersifat abstrak (memilih himpunan bagian optimal di bawah batas kapasitas). Analogi *Multiverse Decision Problem* dipilih agar dua pendekatan algoritmanya langsung terbayang secara intuitif (tercermin dari penamaan fungsi `strange_dfs_backtracking` dan `friday_iterative_dp` di `algoritma.py`):
 1. **Doctor Strange — Rekursif DFS ($2^n$):** Seperti Doctor Strange yang menelusuri jutaan cabang kemungkinan (*timeline*) satu per satu, **DFS Backtracking** menelusuri pohon keputusan biner (*ambil* atau *lewati*) secara rekursif.
-2. **F.R.I.D.A.Y. — Iteratif DP ($n \cdot W$):** Seperti AI **F.R.I.D.A.Y.** milik Tony Stark yang menganalisis pola secara sistematis dan terstruktur tanpa menebak-nebak ulang, **DP Tabulation** mengisi tabel sub-masalah secara *bottom-up* dengan batas kapasitas *Pym Particle* ($W = 10n$).
+2. **F.R.I.D.A.Y. — Iteratif DP ($n \cdot W$):** Seperti AI **F.R.I.D.A.Y.** yang menjalankan lebih dari *satu kuintiliun* (*quintillion*) kalkulasi strategis untuk mencoba menyelamatkan Tony Stark (*VisionQuest*), **DP Tabulation** menghitung setiap sub-masalah secara sistematis ke dalam tabel (*bottom-up*) tanpa mengulang perhitungan yang sama, dengan batas kapasitas *Pym Particle* ($W = 10n$).
 
 **Cuplikan Video Referensi (YouTube):**
 * [Doctor Strange (DFS) — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/watch?v=ZCPN9SfdH7c)
-* [F.R.I.D.A.Y. (DP) — "Analyze His Fight Pattern" (*Captain America: Civil War*)](https://www.youtube.com/watch?v=3Esr1y2ZXIg)
+* [F.R.I.D.A.Y. (DP) — "Over a Quintillion Strategic Calculations" (*VisionQuest*)](https://www.youtube.com/watch?v=KWWFVBlyZ9M)
 * [Time Heist & Pym Particles (Kapasitas $W$) — "One Round Trip Each" (*Avengers: Endgame*)](https://www.youtube.com/watch?v=cdk5C48ST1Y)
 
 | Istilah Studi Kasus (Multiverse) | Variabel 0/1 Knapsack | Keterangan |
