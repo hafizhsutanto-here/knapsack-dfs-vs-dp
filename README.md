@@ -30,9 +30,9 @@ Masalah **0/1 Knapsack** secara matematis bersifat abstrak (memilih himpunan bag
 2. **F.R.I.D.A.Y. — Iteratif DP ($n \cdot W$):** Seperti AI **F.R.I.D.A.Y.** milik Tony Stark yang menganalisis pola secara sistematis dan terstruktur tanpa menebak-nebak ulang, **DP Tabulation** mengisi tabel sub-masalah secara *bottom-up* dengan batas kapasitas *Pym Particle* ($W = 10n$).
 
 **Cuplikan Video Referensi (YouTube):**
-* [Doctor Strange (DFS) — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/results?search_query=Doctor+Strange+Sees+14000605+possible+futures+Avengers+Infinity+War)
-* [F.R.I.D.A.Y. (DP) — "Analyze His Fight Pattern" (*Captain America: Civil War*)](https://www.youtube.com/results?search_query=FRIDAY+analyze+his+fight+pattern+Civil+War)
-* [Time Heist & Pym Particles (Kapasitas $W$) — (*Avengers: Endgame*)](https://www.youtube.com/results?search_query=Avengers+Endgame+Time+Heist+Pym+Particles+one+round+trip+each)
+* [Doctor Strange (DFS) — 14,000,605 Possible Futures (*Avengers: Infinity War*)](https://www.youtube.com/watch?v=ZCPN9SfdH7c)
+* [F.R.I.D.A.Y. (DP) — "Analyze His Fight Pattern" (*Captain America: Civil War*)](https://www.youtube.com/watch?v=3Esr1y2ZXIg)
+* [Time Heist & Pym Particles (Kapasitas $W$) — "One Round Trip Each" (*Avengers: Endgame*)](https://www.youtube.com/watch?v=cdk5C48ST1Y)
 
 | Istilah Studi Kasus (Multiverse) | Variabel 0/1 Knapsack | Keterangan |
 | :--- | :--- | :--- |
